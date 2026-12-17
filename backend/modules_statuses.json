@@ -1,0 +1,7 @@
+{
+    "Auth": true,
+    "Wallets": true,
+    "Dashboard": true,
+    "Categories": true,
+    "Transactions": true
+}
