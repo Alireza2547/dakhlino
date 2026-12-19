@@ -4,14 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c226d0ed-6666-438c-968a-8310a45adbe7" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/Modules/Categories/app/Http/Controllers/CategoriesController.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Modules/Categories/app/Http/Controllers/CategoriesController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/Modules/Categories/app/Services/CategoryService.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Modules/Categories/app/Services/CategoryService.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/Modules/Categories/routes/api.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Modules/Categories/routes/api.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/assets/main.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/assets/main.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/modules/categories/services/categoryService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/modules/categories/services/categoryService.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/router/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/router/index.ts" afterDir="false" />
+    <list default="true" id="c226d0ed-6666-438c-968a-8310a45adbe7" name="Changes" comment="add category section">
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Categories/app/Http/Requests/CategoryRequest.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/modules/categories/pages/CategoriesPage.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/modules/categories/routes.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,6 +36,12 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Alireza2547/dakhlino.git",
+    "accountId": "28704ae5-abe0-40c1-948e-e0782be7346a"
+  }
+}]]></component>
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="D:\wamp64\bin\php\php8.3.28\php.exe">
     <include_path>
       <path value="$PROJECT_DIR$/vendor/symfony/polyfill-php82" />
@@ -371,11 +373,24 @@
       <workItem from="1797421425465" duration="846000" />
       <workItem from="1797485195045" duration="9132000" />
       <workItem from="1797656061419" duration="5000" />
-      <workItem from="1797657309276" duration="884000" />
+      <workItem from="1797657309276" duration="1234000" />
     </task>
+    <task id="LOCAL-00001" summary="add category section">
+      <option name="closed" value="true" />
+      <created>1797658235089</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1797658235089</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="add category section" />
+    <option name="LAST_COMMIT_MESSAGE" value="add category section" />
   </component>
 </project>
