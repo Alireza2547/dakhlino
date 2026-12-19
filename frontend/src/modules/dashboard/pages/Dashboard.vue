@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Plus, Landmark, Inbox, RefreshCw } from 'lucide-vue-next'
 import dashboardService, { type DashboardData } from '../services/dashboardService'
+import UpcomingDues from '@/modules/debts/components/UpcomingDues.vue'
 import { formatMoney, formatNumber, dayOf, monthOf } from '@/utils/format'
 
 const data = ref<DashboardData | null>(null)
@@ -107,6 +108,8 @@ onMounted(load)
         <p class="text-muted text-sm mt-3 mb-0">{{ flowMessage }}</p>
       </div>
     </div>
+
+    <UpcomingDues class="mb-4" />
 
     <div class="grid grid-2">
       <div class="card">

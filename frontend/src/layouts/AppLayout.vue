@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { RouterLink, RouterView, useRouter } from 'vue-router'
-import { LayoutDashboard, ArrowLeftRight, Landmark, Tags, BarChart3, LogOut } from 'lucide-vue-next'
+import {
+  LayoutDashboard,
+  ArrowLeftRight,
+  Landmark,
+  Tags,
+  BarChart3,
+  LogOut,
+  HandCoins,
+} from 'lucide-vue-next'
 import authService from '@/modules/auth/services/authService'
 
 const router = useRouter()
@@ -9,6 +17,7 @@ const items = [
   { to: '/', label: 'داشبورد', icon: LayoutDashboard },
   { to: '/transactions', label: 'تراکنش‌ها', icon: ArrowLeftRight },
   { to: '/wallets', label: 'کیف پول‌ها', icon: Landmark },
+  { to: '/debts', label: 'بدهی و طلب', icon: HandCoins },
   { to: '/categories', label: 'دسته‌ها', icon: Tags },
   { to: '/reports', label: 'گزارش‌ها', icon: BarChart3 },
 ]

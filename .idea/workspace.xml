@@ -4,7 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c226d0ed-6666-438c-968a-8310a45adbe7" name="Changes" comment="add transfer between two wallets" />
+    <list default="true" id="c226d0ed-6666-438c-968a-8310a45adbe7" name="Changes" comment="add transfer between two wallets">
+      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/Modules/Auth/app/Http/Controllers/AuthController.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Modules/Auth/app/Http/Controllers/AuthController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/Modules/Transfers/app/Http/Controllers/TransfersController.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Modules/Transfers/app/Http/Controllers/TransfersController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/bootstrap/providers.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/bootstrap/providers.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend/composer.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/backend/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/modules_statuses.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend/modules_statuses.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/layouts/AppLayout.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/layouts/AppLayout.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/modules/dashboard/pages/Dashboard.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/modules/dashboard/pages/Dashboard.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/router/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/router/index.ts" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -308,6 +320,8 @@
       <path value="$PROJECT_DIR$/backend/vendor/_laravel_idea" />
       <path value="$PROJECT_DIR$/backend/vendor/beberlei/assert" />
       <path value="$PROJECT_DIR$/backend/vendor/morilog/jalali" />
+      <path value="$PROJECT_DIR$/backend/vendor/laravel/sentinel" />
+      <path value="$PROJECT_DIR$/backend/vendor/laravel/telescope" />
     </include_path>
   </component>
   <component name="ProjectColorInfo">{
@@ -375,7 +389,7 @@
       <workItem from="1797421425465" duration="846000" />
       <workItem from="1797485195045" duration="9132000" />
       <workItem from="1797656061419" duration="5000" />
-      <workItem from="1797657309276" duration="4170000" />
+      <workItem from="1797657309276" duration="11060000" />
     </task>
     <task id="LOCAL-00001" summary="add category section">
       <option name="closed" value="true" />
@@ -401,7 +415,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797661440507</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="add transfer between two wallets">
+      <option name="closed" value="true" />
+      <created>1797661549555</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1797661549555</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

@@ -279,6 +279,8 @@
       <path value="$PROJECT_DIR$/backend/vendor/_laravel_idea" />
       <path value="$PROJECT_DIR$/backend/vendor/beberlei/assert" />
       <path value="$PROJECT_DIR$/backend/vendor/morilog/jalali" />
+      <path value="$PROJECT_DIR$/backend/vendor/laravel/sentinel" />
+      <path value="$PROJECT_DIR$/backend/vendor/laravel/telescope" />
     </include_path>
   </component>
   <component name="PhpProjectSharedConfiguration" php_language_level="8.3">

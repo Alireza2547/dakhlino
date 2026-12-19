@@ -21,13 +21,13 @@ class AuthController extends Controller
         ]);
 
         $token = $user->createToken('dakhlino')->plainTextToken;
-
+        event(new \Illuminate\Auth\Events\Registered($user));
         return response()->json([
             'message' => 'ثبت‌نام با موفقیت انجام شد.',
             'token' => $token,
             'user' => $user,
         ], 201);
-        event(new \Illuminate\Auth\Events\Registered($user));
+
     }
 
     public function login(LoginRequest $request): JsonResponse

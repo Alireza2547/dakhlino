@@ -9,6 +9,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Modules\Transfers\Http\Requests\TransferRequest;
 use Modules\Transfers\Http\Resources\TransferResource;
 use Modules\Transfers\Services\TransferService;
+use Modules\Wallets\Models\Wallet;
 
 class TransfersController extends Controller
 {
@@ -21,6 +22,11 @@ class TransfersController extends Controller
 
     public function store(TransferRequest $request): JsonResponse
     {
+        $from_wallet_id = Wallet::find($request->input('from_wallet_id'));
+        $to_wallet_id =  Wallet::find($request->input('to_wallet_id'));
+        if (!$from_wallet_id->is_active or !$to_wallet_id->is_active) {
+            return response()->json(['message' => 'کیف پول مورد نظر غیرفعال است.']);
+        }
         $transfer = $this->service->create($request->user()->id, $request->validated());
 
         return (new TransferResource($transfer))->response()->setStatusCode(201);
