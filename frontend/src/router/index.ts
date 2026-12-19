@@ -3,6 +3,7 @@ import AppLayout from '@/layouts/AppLayout.vue'
 import authRoutes from '@/modules/auth/routes'
 import walletRoutes from '@/modules/wallets/routes'
 import transactionRoutes from '@/modules/transactions/routes'
+import categoryRoutes from '@/modules/categories/routes.ts'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -20,6 +21,7 @@ const router = createRouter({
         },
         ...walletRoutes,
         ...transactionRoutes,
+        ...categoryRoutes,
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },
