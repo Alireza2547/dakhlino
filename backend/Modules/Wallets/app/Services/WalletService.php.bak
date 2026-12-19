@@ -1,0 +1,66 @@
+<?php
+
+namespace Modules\Wallets\Services;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+use Modules\Wallets\Models\Wallet;
+
+class WalletService
+{
+    public function list(int $userId): Collection
+    {
+        return $this->query($userId)->latest()->get()->each(fn (Wallet $wallet) => $this->appendBalance($wallet));
+    }
+
+    public function find(int $userId, int $id): Wallet
+    {
+        return $this->appendBalance($this->query($userId)->findOrFail($id));
+    }
+
+    public function create(int $userId, array $data): Wallet
+    {
+        $wallet = Wallet::create([...$data, 'user_id' => $userId]);
+
+        return $this->find($userId, $wallet->id);
+    }
+
+    public function update(int $userId, int $id, array $data): Wallet
+    {
+        Wallet::where('user_id', $userId)->findOrFail($id)->update($data);
+
+        return $this->find($userId, $id);
+    }
+
+    public function delete(int $userId, int $id): void
+    {
+        $wallet = Wallet::where('user_id', $userId)->findOrFail($id);
+
+        if (DB::table('transactions')->where('wallet_id', $id)->exists()) {
+            throw ValidationException::withMessages(['wallet' => 'این کیف پول تراکنش دارد و حذف نمی‌شود. اگر دیگر از آن استفاده نمی‌کنید، آن را غیرفعال کنید.']);
+        }
+
+        $wallet->delete();
+    }
+
+    private function query(int $userId): Builder
+    {
+        $transactions = fn () => DB::table('transactions')->whereColumn('transactions.wallet_id', 'wallets.id');
+
+        return Wallet::query()
+            ->where('wallets.user_id', $userId)
+            ->select('wallets.*')
+            ->selectSub($transactions()->selectRaw("COALESCE(SUM(CASE WHEN transactions.type = 'income' THEN transactions.amount ELSE -transactions.amount END), 0)"), 'net')
+            ->selectSub($transactions()->selectRaw('count(*)'), 'transactions_count');
+    }
+
+    private function appendBalance(Wallet $wallet): Wallet
+    {
+        $wallet->setAttribute('balance', (int) $wallet->initial_balance + (int) $wallet->net);
+        $wallet->setAttribute('transactions_count', (int) $wallet->transactions_count);
+
+        return $wallet->makeHidden('net');
+    }
+}

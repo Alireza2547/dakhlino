@@ -9,6 +9,11 @@ use Modules\Categories\Models\Category;
 
 class CategoryService
 {
+    private const DEFAULTS = [
+        'income' => ['حقوق', 'فروش', 'سایر درآمدها'],
+        'expense' => ['خوراک', 'حمل‌ونقل', 'قبوض', 'اجاره', 'سلامت', 'تفریح', 'سایر هزینه‌ها'],
+    ];
+
     public function list(int $userId): Collection
     {
         return Category::where('user_id', $userId)
@@ -21,6 +26,15 @@ class CategoryService
     public function create(int $userId, array $data): Category
     {
         return Category::create([...$data, 'user_id' => $userId]);
+    }
+
+    public function createDefaults(int $userId): void
+    {
+        foreach (self::DEFAULTS as $type => $names) {
+            foreach ($names as $name) {
+                Category::firstOrCreate(['user_id' => $userId, 'name' => $name, 'type' => $type]);
+            }
+        }
     }
 
     public function update(int $userId, int $id, array $data): Category

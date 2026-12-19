@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { CalendarDays, ChevronRight, ChevronLeft } from 'lucide-vue-next'
 import { toJalaali, toGregorian, jalaaliMonthLength } from 'jalaali-js'
 
+const props = defineProps<{ clearable?: boolean; placeholder?: string }>()
 const model = defineModel<string>({ required: true })
 const open = ref(false)
 
@@ -39,7 +40,7 @@ const view = ref({ jy: selected.value.jy, jm: selected.value.jm })
 const display = computed(() =>
   model.value
     ? fa(`${selected.value.jy}/${pad(selected.value.jm)}/${pad(selected.value.jd)}`)
-    : 'انتخاب تاریخ',
+    : (props.placeholder ?? 'انتخاب تاریخ'),
 )
 
 const cells = computed(() => {
@@ -50,6 +51,7 @@ const cells = computed(() => {
 })
 
 const isSelected = (day: number) =>
+  !!model.value &&
   selected.value.jy === view.value.jy &&
   selected.value.jm === view.value.jm &&
   selected.value.jd === day
@@ -83,6 +85,11 @@ function pick(day: number) {
 
 function pickToday() {
   model.value = todayIso()
+  open.value = false
+}
+
+function clear() {
+  model.value = ''
   open.value = false
 }
 </script>
@@ -125,8 +132,11 @@ function pickToday() {
           </button>
         </template>
       </div>
-      <div class="calendar-foot">
-        <button type="button" class="btn btn-secondary btn-block" @click="pickToday">امروز</button>
+      <div class="calendar-foot btn-row">
+        <button type="button" class="btn btn-secondary" @click="pickToday">امروز</button>
+        <button v-if="clearable && model" type="button" class="btn btn-secondary" @click="clear">
+          پاک کردن
+        </button>
       </div>
     </div>
   </div>

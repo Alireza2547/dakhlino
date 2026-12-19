@@ -3,6 +3,8 @@
 namespace Modules\Categories\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+use Illuminate\Auth\Events\Registered;
+use Modules\Categories\Listeners\CreateDefaultCategories;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -15,7 +17,9 @@ class EventServiceProvider extends ServiceProvider
      *
      * @var array<string, array<int, string>>
      */
-    protected $listen = [];
+    protected $listen = [
+        Registered::class => [CreateDefaultCategories::class],
+    ];
 
     /**
      * Keep Laravel's email verification listener from being registered once more for this module.

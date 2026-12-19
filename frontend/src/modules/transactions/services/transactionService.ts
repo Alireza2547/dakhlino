@@ -28,6 +28,8 @@ export interface TransactionFilters {
   type?: string
   wallet_id?: number | string
   search?: string
+  from?: string
+  to?: string
 }
 
 export default {

@@ -16,6 +16,7 @@ class TransactionsController extends Controller
 
     public function index(Request $request): AnonymousResourceCollection
     {
+        $request->validate(['from' => ['nullable', 'date'], 'to' => ['nullable', 'date']]);
         $filters = $request->only(['type', 'wallet_id', 'category_id', 'from', 'to', 'search']);
 
         return TransactionResource::collection($this->service->paginate($request->user()->id, $filters));

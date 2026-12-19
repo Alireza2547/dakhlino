@@ -7,72 +7,40 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Modules\Wallets\Http\Requests\StoreWalletRequest;
 use Modules\Wallets\Http\Requests\UpdateWalletRequest;
-use Modules\Wallets\Models\Wallet;
+use Modules\Wallets\Services\WalletService;
 
 class WalletController extends Controller
 {
-    public function index(): JsonResponse
-    {
-        $wallets = Wallet::query()
-            ->where('user_id', auth()->id())
-            ->latest()
-            ->get();
+    public function __construct(private WalletService $service) {}
 
-        return response()->json([
-            'data' => $wallets,
-        ]);
+    public function index(Request $request): JsonResponse
+    {
+        return response()->json(['data' => $this->service->list($request->user()->id)]);
     }
 
     public function store(StoreWalletRequest $request): JsonResponse
     {
-        $wallet = Wallet::create([
-            ...$request->validated(),
-            'user_id' => $request->user()->id,
-        ]);
+        $wallet = $this->service->create($request->user()->id, $request->validated());
 
-        return response()->json([
-            'message' => 'کیف پول با موفقیت ایجاد شد.',
-            'data' => $wallet,
-        ], 201);
+        return response()->json(['message' => 'کیف پول با موفقیت ایجاد شد.', 'data' => $wallet], 201);
     }
 
-    public function show(int $id): JsonResponse
+    public function show(Request $request, int $id): JsonResponse
     {
-        $wallet = Wallet::query()
-            ->where('user_id', auth()->id())
-            ->findOrFail($id);
-
-        return response()->json([
-            'data' => $wallet,
-        ]);
+        return response()->json(['data' => $this->service->find($request->user()->id, $id)]);
     }
 
-    public function update(
-        UpdateWalletRequest $request,
-        int $id
-    ): JsonResponse {
-        $wallet = Wallet::query()
-            ->where('user_id', $request->user()->id)
-            ->findOrFail($id);
-
-        $wallet->update($request->validated());
-
-        return response()->json([
-            'message' => 'کیف پول با موفقیت ویرایش شد.',
-            'data' => $wallet->fresh(),
-        ]);
-    }
-
-    public function destroy(int $id): JsonResponse
+    public function update(UpdateWalletRequest $request, int $id): JsonResponse
     {
-        $wallet = Wallet::query()
-            ->where('user_id', auth()->id())
-            ->findOrFail($id);
+        $wallet = $this->service->update($request->user()->id, $id, $request->validated());
 
-        $wallet->delete();
+        return response()->json(['message' => 'کیف پول با موفقیت ویرایش شد.', 'data' => $wallet]);
+    }
 
-        return response()->json([
-            'message' => 'کیف پول با موفقیت حذف شد.',
-        ]);
+    public function destroy(Request $request, int $id): JsonResponse
+    {
+        $this->service->delete($request->user()->id, $id);
+
+        return response()->json(['message' => 'کیف پول با موفقیت حذف شد.']);
     }
 }

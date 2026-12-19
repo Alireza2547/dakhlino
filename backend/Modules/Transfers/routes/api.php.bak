@@ -1,0 +1,8 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Modules\Transfers\Http\Controllers\TransfersController;
+
+Route::middleware(['auth:sanctum'])->prefix('v1')->group(function () {
+    Route::apiResource('transfers', TransfersController::class)->only('index')->names('transfers');
+});

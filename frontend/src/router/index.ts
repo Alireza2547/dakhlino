@@ -4,6 +4,8 @@ import authRoutes from '@/modules/auth/routes'
 import walletRoutes from '@/modules/wallets/routes'
 import transactionRoutes from '@/modules/transactions/routes'
 import categoryRoutes from '@/modules/categories/routes.ts'
+import reportRoutes from '@/modules/reports/routes.ts'
+import transferRoutes from '@/modules/transfers/routes.ts'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -22,6 +24,8 @@ const router = createRouter({
         ...walletRoutes,
         ...transactionRoutes,
         ...categoryRoutes,
+        ...reportRoutes,
+        ...transferRoutes,
       ],
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },

@@ -1,64 +1,78 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import {
-  Wallet,
   Plus,
-  Pencil,
   Trash2,
   X,
-  CreditCard,
+  RefreshCw,
+  Landmark,
   Banknote,
   PiggyBank,
-  RefreshCw,
-  Inbox,
+  CreditCard,
 } from 'lucide-vue-next'
 import walletService, { type WalletPayload } from '../services/walletService'
-import { formatMoney } from '@/utils/format'
+import MoneyInput from '@/components/MoneyInput.vue'
+import { formatMoney, formatNumber } from '@/utils/format'
+import { getErrorMessage } from '@/utils/error'
+import { RouterLink } from 'vue-router'
+
+type WalletType = 'cash' | 'bank' | 'savings'
 
 interface WalletItem {
   id: number
   name: string
-  type: 'cash' | 'bank' | 'savings'
+  type: WalletType
   initial_balance: number
+  balance: number
   description: string | null
+  is_active: boolean
+  transactions_count: number
+}
+
+interface FormState {
+  name: string
+  type: WalletType
+  initial_balance: number | ''
+  description: string
   is_active: boolean
 }
 
 const wallets = ref<WalletItem[]>([])
 const loading = ref(true)
 const loadError = ref('')
+const search = ref('')
 const saving = ref(false)
 const deleting = ref(false)
 const showModal = ref(false)
-const editingId = ref<number | null>(null)
+const editingItem = ref<WalletItem | null>(null)
 const deleteTarget = ref<WalletItem | null>(null)
-const search = ref('')
 const modalError = ref('')
 const errorMessage = ref('')
 const successMessage = ref('')
-const form = ref<WalletPayload>({ name: '', type: 'bank', initial_balance: 0, description: '' })
+const form = ref<FormState>(blankForm())
 
-const typeLabels = { cash: 'نقدی', bank: 'حساب بانکی', savings: 'پس‌انداز' }
+const typeLabels: Record<WalletType, string> = {
+  cash: 'نقدی',
+  bank: 'حساب بانکی',
+  savings: 'پس‌انداز',
+}
 const typeIcons = { cash: Banknote, bank: CreditCard, savings: PiggyBank }
 
-const filteredWallets = computed(() => {
+const filtered = computed(() => {
   const query = search.value.trim().toLowerCase()
   return query
     ? wallets.value.filter((wallet) => wallet.name.toLowerCase().includes(query))
     : wallets.value
 })
 const totalBalance = computed(() =>
-  wallets.value.reduce((sum, wallet) => sum + Number(wallet.initial_balance), 0),
+  wallets.value
+    .filter((wallet) => wallet.is_active)
+    .reduce((sum, wallet) => sum + Number(wallet.balance), 0),
 )
-const activeWallets = computed(() => wallets.value.filter((wallet) => wallet.is_active).length)
+const usedCount = computed(() => Number(editingItem.value?.transactions_count ?? 0))
 
-function getErrorMessage(error: any): string {
-  if (!error.response)
-    return 'ارتباط با سرور برقرار نشد. اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.'
-  if (error.response.status === 401) return 'نشست شما منقضی شده است. دوباره وارد حساب کاربری شوید.'
-  const errors = error.response.data?.errors
-  if (error.response.status === 422 && errors) return Object.values(errors).flat().join('، ')
-  return error.response.data?.message ?? 'عملیات انجام نشد. لطفاً دوباره تلاش کنید.'
+function blankForm(): FormState {
+  return { name: '', type: 'bank', initial_balance: '', description: '', is_active: true }
 }
 
 function notify(message: string) {
@@ -66,11 +80,7 @@ function notify(message: string) {
   setTimeout(() => (successMessage.value = ''), 4000)
 }
 
-function resetForm() {
-  form.value = { name: '', type: 'bank', initial_balance: 0, description: '' }
-}
-
-async function loadWallets() {
+async function load() {
   loading.value = true
   loadError.value = ''
   try {
@@ -84,20 +94,21 @@ async function loadWallets() {
 }
 
 function openCreate() {
-  editingId.value = null
+  editingItem.value = null
   modalError.value = ''
-  resetForm()
+  form.value = blankForm()
   showModal.value = true
 }
 
 function openEdit(wallet: WalletItem) {
-  editingId.value = wallet.id
+  editingItem.value = wallet
   modalError.value = ''
   form.value = {
     name: wallet.name,
     type: wallet.type,
-    initial_balance: wallet.initial_balance,
+    initial_balance: Number(wallet.initial_balance),
     description: wallet.description ?? '',
+    is_active: wallet.is_active,
   }
   showModal.value = true
 }
@@ -105,7 +116,12 @@ function openEdit(wallet: WalletItem) {
 function closeModal() {
   if (saving.value) return
   showModal.value = false
-  editingId.value = null
+  editingItem.value = null
+}
+
+function requestDelete() {
+  deleteTarget.value = editingItem.value
+  showModal.value = false
 }
 
 async function saveWallet() {
@@ -113,22 +129,23 @@ async function saveWallet() {
   saving.value = true
   modalError.value = ''
   try {
-    const data: WalletPayload = {
+    const payload: WalletPayload = {
       name: form.value.name.trim(),
       type: form.value.type,
-      description: form.value.description || null,
+      description: form.value.description.trim() || null,
     }
-    if (editingId.value !== null) {
-      await walletService.update(editingId.value, data)
+    if (editingItem.value) {
+      payload.is_active = form.value.is_active
+      await walletService.update(editingItem.value.id, payload)
       notify('کیف پول با موفقیت ویرایش شد.')
     } else {
-      data.initial_balance = Number(form.value.initial_balance || 0)
-      await walletService.create(data)
+      payload.initial_balance = Number(form.value.initial_balance || 0)
+      await walletService.create(payload)
       notify('کیف پول با موفقیت ایجاد شد.')
     }
     showModal.value = false
-    resetForm()
-    await loadWallets()
+    editingItem.value = null
+    await load()
   } catch (error: any) {
     modalError.value = getErrorMessage(error)
   } finally {
@@ -138,13 +155,12 @@ async function saveWallet() {
 
 async function confirmDelete() {
   if (deleting.value || !deleteTarget.value) return
-  const id = deleteTarget.value.id
   deleting.value = true
   errorMessage.value = ''
   try {
-    await walletService.delete(id)
-    wallets.value = wallets.value.filter((wallet) => wallet.id !== id)
+    await walletService.delete(deleteTarget.value.id)
     notify('کیف پول با موفقیت حذف شد.')
+    await load()
   } catch (error: any) {
     errorMessage.value = getErrorMessage(error)
   } finally {
@@ -153,133 +169,80 @@ async function confirmDelete() {
   }
 }
 
-onMounted(loadWallets)
+onMounted(load)
 </script>
 
 <template>
   <div class="page-header">
     <h1 class="page-title">کیف پول‌ها</h1>
-    <p class="page-description">مدیریت حساب‌ها و موجودی‌های مالی</p>
+    <p class="page-description">برای ویرایش، غیرفعال‌سازی یا حذف روی هر کیف پول بزنید.</p>
   </div>
 
   <div class="btn-row mb-4">
     <button class="btn btn-primary" @click="openCreate"><Plus :size="18" />کیف پول جدید</button>
-    <button class="btn btn-secondary" :disabled="loading" @click="loadWallets">
-      <RefreshCw :size="18" />بروزرسانی
-    </button>
+    <RouterLink to="/transfers?new=1" class="btn btn-secondary"
+      ><ArrowLeftRight :size="18" />انتقال بین کیف پول‌ها</RouterLink
+    >
   </div>
 
   <div v-if="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
   <div v-if="successMessage" class="alert alert-success">{{ successMessage }}</div>
 
-  <template v-if="loading">
-    <div class="grid grid-3 mb-4">
-      <div v-for="n in 3" :key="n" class="skeleton"></div>
-    </div>
-    <div class="skeleton skeleton-lg"></div>
-  </template>
-
-  <div v-else-if="loadError" class="card">
-    <div class="card-body empty-state">
-      <p>{{ loadError }}</p>
-      <button class="btn btn-primary" @click="loadWallets">
-        <RefreshCw :size="18" />تلاش مجدد
-      </button>
+  <div v-if="!loading && !loadError && wallets.length" class="card card-primary mb-4">
+    <div class="card-body">
+      <div class="stat-label">مجموع موجودی کیف پول‌های فعال</div>
+      <div class="stat-value">{{ formatMoney(totalBalance) }}</div>
     </div>
   </div>
 
-  <template v-else>
-    <div class="grid grid-3 mb-4">
-      <div class="card card-primary">
-        <div class="card-body">
-          <div class="stat-label">مجموع موجودی اولیه</div>
-          <div class="stat-value">{{ formatMoney(totalBalance) }}</div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-body">
-          <div class="d-flex align-center gap-2">
-            <div class="icon-box icon-box-sm"><CreditCard :size="20" /></div>
-            <span class="stat-label">تعداد کیف پول‌ها</span>
-          </div>
-          <div class="stat-value">{{ wallets.length.toLocaleString('fa-IR') }}</div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-body">
-          <div class="d-flex align-center gap-2">
-            <div class="icon-box icon-box-sm icon-box-success"><Banknote :size="20" /></div>
-            <span class="stat-label">کیف پول‌های فعال</span>
-          </div>
-          <div class="stat-value">{{ activeWallets.toLocaleString('fa-IR') }}</div>
-        </div>
-      </div>
+  <div class="card">
+    <div v-if="wallets.length > 5" class="card-body">
+      <input v-model="search" class="form-control" placeholder="جستجوی کیف پول..." />
     </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title mb-3">لیست کیف پول‌ها</h2>
-        <input
-          v-if="wallets.length"
-          v-model="search"
-          class="form-control"
-          placeholder="جستجوی کیف پول..."
-        />
+    <div class="card-body p-0">
+      <div v-if="loading" class="card-body"><div class="skeleton skeleton-lg"></div></div>
+      <div v-else-if="loadError" class="empty-state">
+        <p>{{ loadError }}</p>
+        <button class="btn btn-primary" @click="load"><RefreshCw :size="18" />تلاش مجدد</button>
       </div>
-      <div class="card-body p-0">
-        <div v-if="filteredWallets.length === 0" class="empty-state">
-          <div class="icon-box"><component :is="search ? Inbox : Wallet" :size="28" /></div>
-          <p>{{ search ? 'کیف پولی با این نام پیدا نشد.' : 'هنوز کیف پولی ایجاد نکرده‌اید.' }}</p>
-          <button v-if="!search" class="btn btn-primary" @click="openCreate">
-            <Plus :size="18" />ایجاد اولین کیف پول
-          </button>
-        </div>
-        <div v-for="wallet in filteredWallets" :key="wallet.id" class="list-item">
-          <div class="icon-box icon-box-sm">
-            <component :is="typeIcons[wallet.type]" :size="18" />
-          </div>
-          <div class="flex-1">
-            <div class="fw-bold text-truncate">{{ wallet.name }}</div>
-            <div class="text-muted text-sm text-truncate">
-              {{ typeLabels[wallet.type]
-              }}<template v-if="wallet.description"> · {{ wallet.description }}</template>
-            </div>
-            <div class="d-flex align-center gap-2 mt-3">
-              <span class="fw-bold">{{ formatMoney(Number(wallet.initial_balance)) }}</span>
-              <span :class="wallet.is_active ? 'badge badge-success' : 'badge badge-secondary'">{{
-                wallet.is_active ? 'فعال' : 'غیرفعال'
-              }}</span>
-            </div>
-          </div>
-          <div class="d-flex gap-2">
-            <button
-              class="btn btn-outline btn-icon"
-              title="ویرایش"
-              aria-label="ویرایش"
-              @click="openEdit(wallet)"
-            >
-              <Pencil :size="18" />
-            </button>
-            <button
-              class="btn btn-danger btn-icon"
-              title="حذف"
-              aria-label="حذف"
-              @click="deleteTarget = wallet"
-            >
-              <Trash2 :size="18" />
-            </button>
-          </div>
-        </div>
+      <div v-else-if="filtered.length === 0" class="empty-state">
+        <div class="icon-box"><Landmark :size="26" /></div>
+        <p>{{ search ? 'کیف پولی با این نام پیدا نشد.' : 'هنوز کیف پولی ایجاد نکرده‌اید.' }}</p>
+        <button v-if="!search" class="btn btn-primary" @click="openCreate">
+          <Plus :size="18" />ایجاد اولین کیف پول
+        </button>
       </div>
+      <template v-else>
+        <button
+          v-for="wallet in filtered"
+          :key="wallet.id"
+          type="button"
+          class="ledger-row ledger-row-button"
+          :class="{ 'ledger-row-muted': !wallet.is_active }"
+          @click="openEdit(wallet)"
+        >
+          <span class="icon-box icon-box-sm"
+            ><component :is="typeIcons[wallet.type]" :size="18"
+          /></span>
+          <span class="ledger-main">
+            <span class="ledger-title text-truncate">{{ wallet.name }}</span>
+            <span class="ledger-sub text-truncate"
+              >{{ typeLabels[wallet.type]
+              }}<template v-if="!wallet.is_active"> · غیرفعال</template></span
+            >
+          </span>
+          <span class="ledger-amount" :class="{ 'text-danger': wallet.balance < 0 }"
+            >{{ formatNumber(wallet.balance) }}<span class="unit">تومان</span></span
+          >
+        </button>
+      </template>
     </div>
-  </template>
+  </div>
 
   <div v-if="showModal" class="modal-overlay" @click.self="closeModal">
     <div class="modal">
       <div class="modal-header d-flex align-center justify-between">
-        <h2 class="card-title">
-          {{ editingId !== null ? 'ویرایش کیف پول' : 'ایجاد کیف پول جدید' }}
-        </h2>
+        <h2 class="card-title">{{ editingItem ? 'ویرایش کیف پول' : 'ایجاد کیف پول جدید' }}</h2>
         <button
           class="btn btn-secondary btn-icon"
           type="button"
@@ -313,16 +276,14 @@ onMounted(loadWallets)
           </div>
           <div class="form-group">
             <label class="form-label">موجودی اولیه (تومان)</label>
-            <input
-              v-model.number="form.initial_balance"
-              class="form-control"
-              type="number"
-              min="0"
-              inputmode="numeric"
-              :disabled="editingId !== null"
+            <MoneyInput
+              v-model="form.initial_balance"
+              :disabled="editingItem !== null"
+              placeholder="۰"
             />
-            <p v-if="editingId !== null" class="text-muted text-sm">
-              موجودی اولیه پس از ایجاد کیف پول قابل ویرایش نیست.
+            <p v-if="editingItem" class="text-muted text-sm">
+              موجودی اولیه پس از ایجاد قابل ویرایش نیست. موجودی فعلی:
+              {{ formatMoney(editingItem.balance) }}
             </p>
           </div>
           <div class="form-group">
@@ -330,11 +291,23 @@ onMounted(loadWallets)
             <textarea
               v-model="form.description"
               class="form-control"
-              rows="3"
+              rows="2"
               maxlength="1000"
               placeholder="توضیحات اختیاری..."
             ></textarea>
           </div>
+          <div v-if="editingItem" class="form-group">
+            <label class="form-check"
+              ><input v-model="form.is_active" type="checkbox" />کیف پول فعال باشد</label
+            >
+            <p class="text-muted text-sm">
+              کیف پول غیرفعال در ثبت تراکنش و موجودی کل داشبورد نمایش داده نمی‌شود.
+            </p>
+          </div>
+          <p v-if="editingItem && usedCount > 0" class="text-muted text-sm">
+            این کیف پول {{ formatNumber(usedCount) }} تراکنش دارد و حذف نمی‌شود. اگر دیگر از آن
+            استفاده نمی‌کنید، غیرفعالش کنید.
+          </p>
         </div>
         <div class="modal-footer">
           <button class="btn btn-primary" type="submit" :disabled="saving">
@@ -342,6 +315,15 @@ onMounted(loadWallets)
           </button>
           <button class="btn btn-secondary" type="button" :disabled="saving" @click="closeModal">
             انصراف
+          </button>
+          <button
+            v-if="editingItem && usedCount === 0"
+            class="btn btn-secondary text-danger ms-auto"
+            type="button"
+            :disabled="saving"
+            @click="requestDelete"
+          >
+            <Trash2 :size="18" />حذف
           </button>
         </div>
       </form>

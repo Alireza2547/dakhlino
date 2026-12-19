@@ -5,6 +5,7 @@ export interface WalletPayload {
   type: 'cash' | 'bank' | 'savings'
   initial_balance?: number
   description?: string | null
+  is_active?: boolean
 }
 
 export default {

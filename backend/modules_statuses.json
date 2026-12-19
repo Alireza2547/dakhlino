@@ -3,5 +3,7 @@
     "Wallets": true,
     "Dashboard": true,
     "Categories": true,
-    "Transactions": true
+    "Transactions": true,
+    "Reports": true,
+    "Transfers": true
 }

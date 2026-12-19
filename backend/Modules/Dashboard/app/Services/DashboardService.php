@@ -2,6 +2,7 @@
 
 namespace Modules\Dashboard\Services;
 
+use Illuminate\Support\Facades\DB;
 use Modules\Transactions\Models\Transaction;
 use Modules\Wallets\Models\Wallet;
 use Morilog\Jalali\Jalalian;
@@ -15,6 +16,9 @@ class DashboardService
             ->groupBy('wallet_id')
             ->pluck('net', 'wallet_id');
 
+        $received = DB::table('transfers')->where('user_id', $userId)->groupBy('to_wallet_id')->selectRaw('to_wallet_id, SUM(amount) AS total')->pluck('total', 'to_wallet_id');
+        $sent = DB::table('transfers')->where('user_id', $userId)->groupBy('from_wallet_id')->selectRaw('from_wallet_id, SUM(amount) AS total')->pluck('total', 'from_wallet_id');
+
         $wallets = Wallet::where('user_id', $userId)
             ->where('is_active', true)
             ->orderBy('id')
@@ -23,7 +27,7 @@ class DashboardService
                 'id' => $wallet->id,
                 'name' => $wallet->name,
                 'type' => $wallet->type,
-                'balance' => (int) $wallet->initial_balance + (int) ($nets[$wallet->id] ?? 0),
+                'balance' => (int) $wallet->initial_balance + (int) ($nets[$wallet->id] ?? 0) + (int) ($received[$wallet->id] ?? 0) - (int) ($sent[$wallet->id] ?? 0),
             ]);
 
         $jalali = Jalalian::now();

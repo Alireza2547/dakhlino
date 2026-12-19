@@ -4,10 +4,60 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c226d0ed-6666-438c-968a-8310a45adbe7" name="Changes" comment="add category section">
-      <change afterPath="$PROJECT_DIR$/backend/Modules/Categories/app/Http/Requests/CategoryRequest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/modules/categories/pages/CategoriesPage.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/modules/categories/routes.ts" afterDir="false" />
+    <list default="true" id="c226d0ed-6666-438c-968a-8310a45adbe7" name="Changes" comment="add report section">
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Categories/app/Listeners/CreateDefaultCategories.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/app/Http/Controllers/.gitkeep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/app/Http/Controllers/ReportsController.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/app/Http/Requests/ReportRequest.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/app/Providers/.gitkeep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/app/Providers/EventServiceProvider.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/app/Providers/ReportsServiceProvider.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/app/Providers/RouteServiceProvider.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/app/Services/ReportService.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/composer.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/config/.gitkeep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/config/config.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/database/factories/.gitkeep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/database/migrations/.gitkeep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/database/seeders/.gitkeep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/database/seeders/ReportsDatabaseSeeder.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/module.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/package.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/resources/assets/.gitkeep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/resources/assets/js/app.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/resources/assets/sass/app.scss" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/resources/views/.gitkeep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/resources/views/components/layouts/master.blade.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/resources/views/index.blade.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/routes/.gitkeep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/routes/api.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/routes/web.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/tests/Feature/.gitkeep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/tests/Unit/.gitkeep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Reports/vite.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/Modules/Wallets/app/Services/WalletService.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/modules/reports/pages/ReportsPage.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/modules/reports/routes.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/modules/reports/services/reportService.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/utils/jalali.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/Modules/Auth/app/Http/Controllers/AuthController.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Modules/Auth/app/Http/Controllers/AuthController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/Modules/Categories/app/Providers/EventServiceProvider.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Modules/Categories/app/Providers/EventServiceProvider.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/Modules/Categories/app/Services/CategoryService.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Modules/Categories/app/Services/CategoryService.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/Modules/Categories/database/seeders/CategoriesDatabaseSeeder.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Modules/Categories/database/seeders/CategoriesDatabaseSeeder.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/Modules/Dashboard/app/Services/DashboardService.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Modules/Dashboard/app/Services/DashboardService.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/Modules/Transactions/app/Http/Controllers/TransactionsController.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Modules/Transactions/app/Http/Controllers/TransactionsController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/Modules/Wallets/app/Http/Controllers/WalletController.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Modules/Wallets/app/Http/Controllers/WalletController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/Modules/Wallets/app/Http/Requests/UpdateWalletRequest.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Modules/Wallets/app/Http/Requests/UpdateWalletRequest.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/modules_statuses.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend/modules_statuses.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/assets/main.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/assets/main.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/JalaliDatePicker.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/JalaliDatePicker.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/modules/transactions/pages/TransactionsPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/modules/transactions/pages/TransactionsPage.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/modules/transactions/services/transactionService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/modules/transactions/services/transactionService.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/modules/wallets/pages/WalletsPage.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/modules/wallets/pages/WalletsPage.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/modules/wallets/services/walletService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/modules/wallets/services/walletService.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/router/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/router/index.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,15 +77,21 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="PHP File" />
         <option value="TypeScript File" />
         <option value="Vue Composition API Component" />
+        <option value="PHP File" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Alireza2547"
+  }
+}]]></component>
   <component name="GithubPullRequestsUISettings"><![CDATA[{
   "selectedUrlAndAccountId": {
     "url": "https://github.com/Alireza2547/dakhlino.git",
@@ -373,7 +429,7 @@
       <workItem from="1797421425465" duration="846000" />
       <workItem from="1797485195045" duration="9132000" />
       <workItem from="1797656061419" duration="5000" />
-      <workItem from="1797657309276" duration="1234000" />
+      <workItem from="1797657309276" duration="3496000" />
     </task>
     <task id="LOCAL-00001" summary="add category section">
       <option name="closed" value="true" />
@@ -383,7 +439,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797658235089</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="add category section">
+      <option name="closed" value="true" />
+      <created>1797658568761</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1797658568761</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -391,6 +455,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="add category section" />
-    <option name="LAST_COMMIT_MESSAGE" value="add category section" />
+    <MESSAGE value="add report section" />
+    <option name="LAST_COMMIT_MESSAGE" value="add report section" />
   </component>
 </project>

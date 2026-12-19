@@ -43,6 +43,8 @@ const total = ref(0)
 const typeFilter = ref('')
 const walletFilter = ref<number | ''>('')
 const search = ref('')
+const fromDate = ref('')
+const toDate = ref('')
 const saving = ref(false)
 const deleting = ref(false)
 const showModal = ref(false)
@@ -53,7 +55,19 @@ const errorMessage = ref('')
 const successMessage = ref('')
 
 const activeWallets = computed(() => wallets.value.filter((wallet) => wallet.is_active))
-const hasFilters = computed(() => !!(typeFilter.value || walletFilter.value || search.value.trim()))
+const hasFilters = computed(
+  () =>
+    !!(
+      typeFilter.value ||
+      walletFilter.value ||
+      search.value.trim() ||
+      fromDate.value ||
+      toDate.value
+    ),
+)
+const dateRangeInvalid = computed(
+  () => !!fromDate.value && !!toDate.value && fromDate.value > toDate.value,
+)
 
 function blankForm(type: TransactionType): FormState {
   return {
@@ -90,6 +104,7 @@ async function loadLookups() {
 }
 
 async function load() {
+  if (dateRangeInvalid.value) return
   loading.value = true
   loadError.value = ''
   try {
@@ -98,6 +113,8 @@ async function load() {
       type: typeFilter.value || undefined,
       wallet_id: walletFilter.value || undefined,
       search: search.value.trim() || undefined,
+      from: fromDate.value || undefined,
+      to: toDate.value || undefined,
     })
     items.value = data.data
     lastPage.value = data.meta.last_page
@@ -107,6 +124,14 @@ async function load() {
   } finally {
     loading.value = false
   }
+}
+
+function clearFilters() {
+  typeFilter.value = ''
+  walletFilter.value = ''
+  search.value = ''
+  fromDate.value = ''
+  toDate.value = ''
 }
 
 function setType(type: TransactionType) {
@@ -190,7 +215,7 @@ async function confirmDelete() {
 
 let timer: number | undefined
 
-watch([typeFilter, walletFilter, search], () => {
+watch([typeFilter, walletFilter, search, fromDate, toDate], () => {
   clearTimeout(timer)
   timer = window.setTimeout(() => (page.value === 1 ? load() : (page.value = 1)), 300)
 })
@@ -264,6 +289,16 @@ onMounted(async () => {
         </select>
         <input v-model="search" class="form-control" placeholder="جستجو در توضیحات..." />
       </div>
+      <div class="grid grid-auto mt-3">
+        <JalaliDatePicker v-model="fromDate" clearable placeholder="از تاریخ" />
+        <JalaliDatePicker v-model="toDate" clearable placeholder="تا تاریخ" />
+      </div>
+      <div v-if="dateRangeInvalid" class="alert alert-danger mt-3 mb-0">
+        تاریخ پایان باید بعد از تاریخ شروع باشد.
+      </div>
+      <button v-if="hasFilters" type="button" class="btn btn-secondary mt-3" @click="clearFilters">
+        <X :size="18" />حذف همه‌ی فیلترها
+      </button>
     </div>
   </div>
 
